@@ -1,0 +1,36 @@
+
+[project]
+name = "torchflow-lab"
+version = "0.1.0"
+description = "Entorno profesional de Deep Learning con TensorFlow (CUDA 11.2) y PyTorch (CUDA 12.8)."
+authors = [
+    { name = "Martina", email = "martinagg@myuax.com" }
+]
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+
+dependencies = [
+    # --- TensorFlow GPU estable ---
+    "tensorflow==2.10.0",
+    "tensorflow-io-gcs-filesystem==0.31.0",
+
+    # --- Librerías científicas ---
+    "numpy==1.26.4",
+    "pandas>=2.2,<3.0",
+    "matplotlib>=3.7,<4.0",
+    "seaborn>=0.13,<0.14",
+
+    # --- Entorno de trabajo ---
+    "jupyter>=1.0.0"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = false
+
+[[tool.poetry.source]]
+name = "pypi"
+priority = "primary"
