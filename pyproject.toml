@@ -22,7 +22,8 @@ dependencies = [
 
     # --- Entornos de trabajo ---
     "jupyter>=1.0.0",
-    "yfinance (>=0.2.66,<0.3.0)"
+    "yfinance (>=0.2.66,<0.3.0)",
+    "lxml (>=6.0.2,<7.0.0)"
 ]
 
 [build-system]
