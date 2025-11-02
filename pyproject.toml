@@ -34,3 +34,10 @@ package-mode = false
 [[tool.poetry.source]]
 name = "pypi"
 priority = "primary"
+
+
+[[tool.poetry.source]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+priority = "explicit"
+
