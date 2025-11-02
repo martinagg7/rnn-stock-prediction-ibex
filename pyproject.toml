@@ -21,7 +21,8 @@ dependencies = [
     "seaborn>=0.13,<0.14",
 
     # --- Entorno de trabajo ---
-    "jupyter>=1.0.0"
+    "jupyter>=1.0.0",
+    "yfinance (>=0.2.66,<0.3.0)"
 ]
 
 [build-system]
