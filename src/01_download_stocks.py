@@ -16,8 +16,8 @@ TICKERS = {
     "BBVA.MC": "bbva_history.csv",
     "SAN.MC": "santander_history.csv"
 }
-
-START = "2024-11-02"
+# 2010-2025
+START = "2009-12-31"
 END = "2025-11-02"
 INTERVAL = "1d"
 
