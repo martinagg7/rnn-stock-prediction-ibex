@@ -1,74 +1,36 @@
-"""
-download_stocks.py
-
-Downloads historical stock data for BBVA (BBVA.MC) and Banco Santander (SAN.MC)
-from Yahoo Finance and saves the files as CSVs inside 'data/raw/'.
-
-If the folder does not exist, it will be created automatically.
-"""
-
-import os
 import yfinance as yf
 import pandas as pd
+from datetime import datetime
+import os
 
-# === Parameters ===
-TICKERS = {
-    "BBVA.MC": "bbva_history.csv",
-    "SAN.MC": "santander_history.csv"
+# Configuración
+simbolos = {
+    'IBEX_35': '^IBEX',
+    'SP500': '^GSPC'
 }
-# 2010-2025
-START = "2009-12-31"
-END = "2025-11-02"
-INTERVAL = "1d"
+fecha_inicio = '2010-01-01'
+fecha_fin = datetime.now().strftime('%Y-%m-%d')
 
-# === Function to download and format data ===
-def download_history(ticker, start=START, end=END, interval=INTERVAL):
-    """Download and format historical stock data from Yahoo Finance."""
-    t = yf.Ticker(ticker)
-    df = t.history(start=start, end=end, interval=interval, actions=False)
+# Crear carpeta si no existe
+carpeta = 'data/raw'
+os.makedirs(carpeta, exist_ok=True)
 
-    # Standardize column names
-    columns = {
-        "Open": "Open",
-        "High": "High",
-        "Low": "Low",
-        "Close": "Close",
-        "Volume": "Volume"
-    }
-    df.rename(columns=columns, inplace=True)
+# Descarga y guarda
+for nombre, simbolo in simbolos.items():
+    print(f"Descargando {nombre}...")
+    datos = yf.download(simbolo, start=fecha_inicio, end=fecha_fin, progress=False)
+    
+    if datos.empty:
+        print(f"Error en {nombre}.")
+        continue
+    
+    # Nombres simplificados
+    archivo = os.path.join(carpeta, 'ibex.csv' if 'IBEX' in nombre else 'sp500.csv')
+    datos.to_csv(archivo)  # Esto guarda limpio: sin fila extra de Ticker
+    
+    print(f"Guardado: {archivo}")
+    print(f"Registros: {len(datos)} (desde {datos.index[0].date()} hasta {datos.index[-1].date()})")
+    print("Cabecera del CSV (limpia):\n", datos.head(1).to_csv(index=True))  # Preview de la primera fila + cabecera
+    print("-" * 60)
 
-    # Reset index and rename Date column
-    df.reset_index(inplace=True)
-    df.rename(columns={"Date": "Date"}, inplace=True)
-
-    # Round numeric values to 2 decimals
-    for col in ["Open", "High", "Low", "Close"]:
-        df[col] = df[col].round(2)
-
-    # Format volume as integer with no separators
-    df["Volume"] = df["Volume"].astype(int)
-
-    # Reorder columns
-    df = df[["Date", "Open", "High", "Low", "Close", "Volume"]]
-
-    return df
-
-
-# === Main execution ===
-if __name__ == "__main__":
-    # Build path to raw data folder
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # go up one level from /src
-    data_dir = os.path.join(base_dir, "data", "raw")
-
-    # Create the folder if it doesn't exist
-    os.makedirs(data_dir, exist_ok=True)
-
-    # Download and save each ticker
-    for ticker, filename in TICKERS.items():
-        print(f"Downloading data for {ticker} ...")
-        df = download_history(ticker)
-        save_path = os.path.join(data_dir, filename)
-        df.to_csv(save_path, index=False, encoding="utf-8-sig")
-        print(f"Saved → {save_path}")
-
-    print("\n All data successfully downloaded and saved in 'data/raw/'")
+print("CSV guardado en carpeta data/raw.")
